@@ -1,0 +1,740 @@
+/* ===== Базовые сбросы и переменные ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg: #0f172a;
+    --bg-2: #1e293b;
+    --bg-3: #334155;
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+    --accent: #38bdf8;
+    --accent-hover: #0ea5e9;
+    --ok: #4ade80;
+    --bad: #f87171;
+    --warn: #fbbf24;
+    --border: #334155;
+    --code-bg: #0b1220;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    --radius: 8px;
+    --mono: 'Consolas', 'Monaco', 'Courier New', monospace;
+}
+
+html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: inherit;
+}
+
+a {
+    color: var(--accent);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.muted {
+    color: var(--text-dim);
+    font-size: 12px;
+}
+
+.error-text {
+    color: var(--bad);
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* ===== Шапка ===== */
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    background: var(--bg-2);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand h1 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.logo {
+    font-size: 22px;
+}
+
+/* ===== Кнопки ===== */
+.btn {
+    padding: 8px 16px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.15s ease;
+    border: 1px solid transparent;
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #0f172a;
+    font-weight: 600;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+}
+
+.btn-secondary {
+    background: var(--bg-3);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: #475569;
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.btn-ghost:hover:not(:disabled) {
+    background: var(--bg-3);
+}
+
+/* ===== Основной лэйаут ===== */
+.layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    min-height: calc(100vh - 60px);
+}
+
+@media (max-width: 800px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== Сайдбар ===== */
+.sidebar {
+    background: var(--bg-2);
+    border-radius: var(--radius);
+    padding: 16px;
+    border: 1px solid var(--border);
+    height: fit-content;
+    position: sticky;
+    top: 80px;
+}
+
+.sidebar-title {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+}
+
+.task-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s;
+    border: 1px solid transparent;
+}
+
+.task-item:hover {
+    background: var(--bg-3);
+}
+
+.task-item.active {
+    background: var(--bg-3);
+    border-color: var(--accent);
+}
+
+.task-badge {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.task-badge--easy {
+    background: rgba(74, 222, 128, 0.15);
+    color: var(--ok);
+}
+
+.task-badge--medium {
+    background: rgba(251, 191, 36, 0.15);
+    color: var(--warn);
+}
+
+.task-badge--hard {
+    background: rgba(248, 113, 113, 0.15);
+    color: var(--bad);
+}
+
+/* ===== Рабочая область ===== */
+.workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.task-panel,
+.result-panel {
+    background: var(--bg-2);
+    border-radius: var(--radius);
+    padding: 20px;
+    border: 1px solid var(--border);
+}
+
+.task-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.task-meta h2 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.badge {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+.badge--easy {
+    background: rgba(74, 222, 128, 0.15);
+    color: var(--ok);
+}
+
+.badge--medium {
+    background: rgba(251, 191, 36, 0.15);
+    color: var(--warn);
+}
+
+.badge--hard {
+    background: rgba(248, 113, 113, 0.15);
+    color: var(--bad);
+}
+
+.task-description {
+    margin-bottom: 16px;
+    white-space: pre-wrap;
+}
+
+.task-description code,
+.example code {
+    font-family: var(--mono);
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 13px;
+    color: var(--accent);
+}
+
+.examples h4 {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.example {
+    margin: 4px 0;
+    font-size: 13px;
+}
+
+.editor-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--text-dim);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.code-editor {
+    width: 100%;
+    min-height: 260px;
+    background: var(--code-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.6;
+    resize: vertical;
+    tab-size: 4;
+}
+
+.code-editor:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.15);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+/* ===== Результат ===== */
+.result-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.result-header h3 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.verdict {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.verdict--ok {
+    background: rgba(74, 222, 128, 0.15);
+    color: var(--ok);
+}
+
+.verdict--bad {
+    background: rgba(248, 113, 113, 0.15);
+    color: var(--bad);
+}
+
+.verdict--unknown {
+    background: rgba(148, 163, 184, 0.15);
+    color: var(--text-dim);
+}
+
+.result-body {
+    line-height: 1.7;
+}
+
+.result-body h1,
+.result-body h2,
+.result-body h3,
+.result-body h4 {
+    margin: 12px 0 6px;
+    font-weight: 600;
+}
+
+.result-body h1 { font-size: 18px; }
+.result-body h2 { font-size: 16px; color: var(--accent); }
+.result-body h3 { font-size: 14px; }
+.result-body h4 { font-size: 13px; }
+
+.result-body p {
+    margin: 6px 0;
+}
+
+.result-body ul {
+    margin: 6px 0 6px 24px;
+}
+
+.result-body code {
+    font-family: var(--mono);
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 13px;
+    color: var(--accent);
+}
+
+.result-body pre {
+    background: var(--code-bg);
+    padding: 12px;
+    border-radius: 6px;
+    overflow-x: auto;
+    margin: 8px 0;
+    border: 1px solid var(--border);
+}
+
+.result-body pre code {
+    background: transparent;
+    padding: 0;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.result-body strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+/* ===== Модалка ===== */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+}
+
+.modal-content {
+    background: var(--bg-2);
+    border-radius: var(--radius);
+    padding: 24px;
+    max-width: 480px;
+    width: 100%;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.modal-content h2 {
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.modal-content p {
+    margin-bottom: 12px;
+    color: var(--text-dim);
+    line-height: 1.5;
+}
+
+.text-input {
+    width: 100%;
+    padding: 10px 12px;
+    background: var(--code-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-family: var(--mono);
+    font-size: 13px;
+    margin: 12px 0;
+}
+
+.text-input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.modal-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* ===== Лоадер ===== */
+.loader {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: var(--bg-2);
+    padding: 12px 18px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 50;
+    font-size: 13px;
+}
+
+.spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--bg-3);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ===== Действия в шапке ===== */
+.header-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* ===== Тьютор-персонаж (Clippy-style) ===== */
+.tutor-character {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 100px;
+    height: 130px;
+    cursor: pointer;
+    z-index: 90;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.character-svg {
+    width: 100%;
+    height: 100%;
+    animation: bob 3.5s ease-in-out infinite;
+    transform-origin: 50% 100%;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+}
+
+.tutor-character.tutor--thinking .character-svg {
+    animation: wiggle 0.6s ease-in-out infinite;
+}
+
+.tutor-character.tutor--happy .character-svg {
+    animation: jump 0.45s ease-in-out 3;
+}
+
+.tutor-character.tutor--sad .character-svg {
+    animation: droop 0.6s ease-out forwards;
+}
+
+.tutor-character.tutor--surprised .character-svg {
+    animation: bounce 0.5s ease-out;
+}
+
+@keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-6px) rotate(-2deg); }
+}
+
+@keyframes wiggle {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+@keyframes jump {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+}
+
+@keyframes droop {
+    0% { transform: translateY(0) rotate(0); }
+    100% { transform: translateY(4px) rotate(-3deg) scale(0.98); }
+}
+
+@keyframes bounce {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.15); }
+    60% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+/* Глаза: по умолчанию — нормальные, остальные — по состоянию */
+.eyes { display: none; }
+.eyes--normal { display: block; }
+.tutor--happy .eyes--normal { display: none; }
+.tutor--happy .eyes--happy { display: block; }
+.tutor--thinking .eyes--normal { display: none; }
+.tutor--thinking .eyes--thinking { display: block; }
+.tutor--surprised .eyes--normal { display: none; }
+.tutor--surprised .eyes--surprised { display: block; }
+.tutor--sad .eyes--normal { display: block; }
+
+/* Щёчки — только в счастливом состоянии */
+.cheek { transition: opacity 0.3s; }
+.tutor--happy .cheek { opacity: 0.7; }
+
+/* Лампочка мерцает в "thinking" */
+.tutor--thinking .bulb {
+    animation: glow 0.8s ease-in-out infinite alternate;
+}
+@keyframes glow {
+    from { fill: #ffd43b; }
+    to { fill: #fff7ae; }
+}
+
+/* Пузырь с репликой */
+.character-bubble {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    right: -10px;
+    width: 280px;
+    max-width: calc(100vw - 60px);
+    background: #ffffff;
+    color: #1a1a1a;
+    padding: 14px 36px 14px 16px;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    animation: pop 0.25s ease-out;
+    z-index: 91;
+}
+
+.character-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    right: 28px;
+    border: 10px solid transparent;
+    border-top-color: #ffffff;
+}
+
+@keyframes pop {
+    0% { opacity: 0; transform: translateY(8px) scale(0.85); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.bubble-close {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: transparent;
+    color: #666;
+    font-size: 16px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.bubble-close:hover {
+    background: #eee;
+    color: #333;
+}
+
+.bubble-text {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #1a1a1a;
+}
+
+.bubble-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.bubble-action {
+    background: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.15s;
+}
+
+.bubble-action:hover {
+    background: #bae6fd;
+}
+
+/* Кнопка-переключатель (видна, когда тьютор скрыт) */
+.tutor-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 89;
+    box-shadow: var(--shadow);
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+}
+
+.tutor-toggle:hover {
+    background: var(--bg-3);
+}
+
+.tutor-hidden {
+    opacity: 0.5;
+}
+
+/* На узких экранах прячем плавающего персонажа, оставляем кнопку */
+@media (max-width: 600px) {
+    .tutor-character {
+        width: 70px;
+        height: 90px;
+        bottom: 10px;
+        right: 10px;
+    }
+    .character-bubble {
+        width: 220px;
+        font-size: 12px;
+    }
+}

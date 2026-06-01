@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Tutor · Тьютор по программированию</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="brand">
+            <span class="logo">🐍</span>
+            <h1>Python Tutor</h1>
+        </div>
+        <div class="header-actions">
+            <button id="tutorToggleHeader" class="btn btn-ghost" title="Показать/скрыть тьютора">🎓</button>
+            <button id="settingsBtn" class="btn btn-ghost" title="Настройки">
+                <span>⚙</span> <span id="keyStatus">Ключ</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="layout">
+        <aside class="sidebar">
+            <h2 class="sidebar-title">Задачи</h2>
+            <ul id="taskList" class="task-list"></ul>
+        </aside>
+
+        <section class="workspace">
+            <article id="taskPanel" class="task-panel">
+                <div class="task-meta">
+                    <span id="taskDifficulty" class="badge"></span>
+                    <h2 id="taskTitle">Загрузка...</h2>
+                </div>
+                <div id="taskDescription" class="task-description"></div>
+                <div id="taskExamples" class="task-examples"></div>
+
+                <label for="codeEditor" class="editor-label">Ваш код (Python):</label>
+                <textarea
+                    id="codeEditor"
+                    class="code-editor"
+                    spellcheck="false"
+                    autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="off"
+                    rows="14"
+                ></textarea>
+
+                <div class="actions">
+                    <button id="checkBtn" class="btn btn-primary">Проверить</button>
+                    <button id="hintBtn" class="btn btn-secondary" disabled>Подсказка</button>
+                    <button id="solutionBtn" class="btn btn-ghost" disabled>Показать решение</button>
+                    <button id="nextBtn" class="btn btn-ghost" disabled>Следующая →</button>
+                </div>
+            </article>
+
+            <article id="resultPanel" class="result-panel hidden">
+                <div class="result-header">
+                    <span id="verdictBadge" class="verdict"></span>
+                    <h3>Обратная связь тьютора</h3>
+                </div>
+                <div id="resultBody" class="result-body"></div>
+            </article>
+        </section>
+    </main>
+
+    <!-- Модальное окно для API-ключа -->
+    <div id="keyModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Настройка OpenRouter</h2>
+            <p>Введите ваш API-ключ OpenRouter. Он сохранится только в вашем браузере (localStorage) и не будет отправлен никуда, кроме openrouter.ai.</p>
+            <p class="muted">Ключ можно получить на <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a>.</p>
+            <input
+                type="password"
+                id="apiKeyInput"
+                class="text-input"
+                placeholder="sk-or-v1-..."
+                autocomplete="off"
+            />
+            <div class="modal-actions">
+                <button id="saveKeyBtn" class="btn btn-primary">Сохранить</button>
+                <button id="clearKeyBtn" class="btn btn-ghost">Удалить ключ</button>
+                <button id="closeKeyBtn" class="btn btn-ghost">Закрыть</button>
+            </div>
+            <p id="keyError" class="error-text hidden"></p>
+        </div>
+    </div>
+
+    <!-- Индикатор загрузки -->
+    <div id="loader" class="loader hidden">
+        <div class="spinner"></div>
+        <span id="loaderText">Думаю...</span>
+    </div>
+
+    <!-- Тьютор-персонаж (Clippy-стиль) -->
+    <div id="tutorCharacter" class="tutor-character" data-state="idle" title="Кликни на меня — поболтаем!">
+        <div id="characterBubble" class="character-bubble hidden">
+            <button class="bubble-close" title="Скрыть">×</button>
+            <div class="bubble-text" id="bubbleText">Привет!</div>
+            <div class="bubble-actions" id="bubbleActions"></div>
+        </div>
+        <div class="character-svg">
+            <svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <ellipse class="shadow" cx="50" cy="113" rx="25" ry="2.5" fill="rgba(0,0,0,0.3)"/>
+
+                <line class="antenna" x1="50" y1="20" x2="50" y2="11" stroke="#888" stroke-width="1.5" stroke-linecap="round"/>
+                <circle class="bulb" cx="50" cy="9" r="4" fill="#ffd43b" stroke="#e0a000" stroke-width="0.8"/>
+                <circle class="bulb-shine" cx="48.5" cy="7.5" r="1.2" fill="white"/>
+
+                <ellipse cx="50" cy="60" rx="34" ry="40" fill="#3776ab"/>
+                <ellipse cx="50" cy="72" rx="22" ry="25" fill="#5a9bd4" opacity="0.4"/>
+
+                <circle cx="32" cy="42" r="2" fill="#ffd43b"/>
+                <circle cx="68" cy="46" r="2" fill="#ffd43b"/>
+                <circle cx="28" cy="82" r="2" fill="#ffd43b"/>
+                <circle cx="72" cy="85" r="2" fill="#ffd43b"/>
+                <circle cx="50" cy="92" r="2" fill="#ffd43b"/>
+
+                <circle cx="38" cy="56" r="10" fill="white" fill-opacity="0.95"/>
+                <circle cx="62" cy="56" r="10" fill="white" fill-opacity="0.95"/>
+                <circle cx="38" cy="56" r="10" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+                <circle cx="62" cy="56" r="10" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+                <line x1="48" y1="56" x2="52" y2="56" stroke="#1a1a1a" stroke-width="2"/>
+                <path d="M34 53 Q 36 51, 39 52" stroke="white" stroke-width="1.2" fill="none" opacity="0.9"/>
+                <path d="M58 53 Q 60 51, 63 52" stroke="white" stroke-width="1.2" fill="none" opacity="0.9"/>
+
+                <g class="eyes eyes--normal">
+                    <circle cx="38" cy="56" r="3.5" fill="#1a1a1a"/>
+                    <circle cx="39.5" cy="54.5" r="1.2" fill="white"/>
+                    <circle cx="62" cy="56" r="3.5" fill="#1a1a1a"/>
+                    <circle cx="63.5" cy="54.5" r="1.2" fill="white"/>
+                </g>
+                <g class="eyes eyes--happy">
+                    <path d="M31 56 Q 38 49, 45 56" stroke="#1a1a1a" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <path d="M55 56 Q 62 49, 69 56" stroke="#1a1a1a" stroke-width="2" fill="none" stroke-linecap="round"/>
+                </g>
+                <g class="eyes eyes--thinking">
+                    <circle cx="38" cy="52" r="3" fill="#1a1a1a"/>
+                    <circle cx="62" cy="52" r="3" fill="#1a1a1a"/>
+                </g>
+                <g class="eyes eyes--surprised">
+                    <circle cx="38" cy="55" r="5" fill="white" stroke="#1a1a1a" stroke-width="1.5"/>
+                    <circle cx="38" cy="55" r="2" fill="#1a1a1a"/>
+                    <circle cx="62" cy="55" r="5" fill="white" stroke="#1a1a1a" stroke-width="1.5"/>
+                    <circle cx="62" cy="55" r="2" fill="#1a1a1a"/>
+                </g>
+
+                <circle class="cheek" cx="26" cy="70" r="3" fill="#ff8e9e" opacity="0"/>
+                <circle class="cheek" cx="74" cy="70" r="3" fill="#ff8e9e" opacity="0"/>
+
+                <path class="mouth" d="M42 74 Q 50 80, 58 74" stroke="#1a1a1a" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Кнопка-переключатель тьютора (видна, когда персонаж скрыт) -->
+    <button id="tutorToggle" class="tutor-toggle hidden" title="Показать тьютора">🎓</button>
+
+    <!-- Скрипты подключаются по порядку: сначала данные/конфиг, потом сеть, потом UI. -->
+    <!-- type="module" НЕ используется, чтобы приложение открывалось и через file:// без сервера. -->
+    <script src="js/config.js"></script>
+    <script src="js/tasks.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/character.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
